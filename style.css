@@ -797,40 +797,37 @@ nav a:active {
 }
 
 /* Navigation für Smartphones */
-
-@media (max-width: 768px) {
+/* Mobile Darstellung */
+@media screen and (max-width: 768px) {
 
     header {
         flex-direction: column;
+        padding: 15px 3%;
         gap: 15px;
-        padding: 15px 10px;
     }
 
     .logo {
+        font-size: 15px;
+        letter-spacing: 1px;
         text-align: center;
-        font-size: 14px;
-        letter-spacing: 1.5px;
     }
 
-    nav {
+    header nav {
         display: flex;
+        flex-direction: row;
         flex-wrap: nowrap;
         justify-content: space-evenly;
         align-items: center;
-        gap: 2px;
-        padding: 5px;
         width: 100%;
-        border-radius: 50px;
-    }
-
-    nav a {
-        font-size: 12px;
-        padding: 10px 4px;
-        white-space: nowrap;
+        box-sizing: border-box;
+        padding: 12px 5px;
+        gap: 5px;
         border-radius: 30px;
     }
 
-    nav a:hover {
-        transform: none;
+    header nav a {
+        font-size: 12px;
+        padding: 5px 2px;
+        white-space: nowrap;
     }
 }
