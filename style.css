@@ -1,0 +1,777 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #102e27;
+    color: white;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #d6b77c;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 6%;
+    background-color: rgba(16, 46, 39, 0.94);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(214, 183, 124, 0.3);
+}
+
+.logo {
+    color: #d6b77c;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    padding: 8px;
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(214, 183, 124, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2),
+                inset 0 1px 5px rgba(255, 255, 255, 0.2);
+}
+
+nav a {
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+nav a:hover {
+    color: #d6b77c;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+nav a:active {
+    transform: scale(0.95);
+}
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    background: linear-gradient(130deg, #205849, #102e27);
+}
+
+.mond {
+    position: absolute;
+    right: 3%;
+    top: 5%;
+
+    width: 35%;
+    height: 90%;
+
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+
+    width: 60%;
+    padding: 40px;
+    text-align: center;
+
+    will-change: transform, opacity;
+}
+
+.arabisch {
+    color: #d6b77c;
+    font-size: clamp(35px, 5vw, 65px);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 75px);
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.hero-text p:not(.arabisch) {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: auto;
+}
+
+.hero-link {
+    display: inline-block;
+    margin-top: 35px;
+
+    color: #d6b77c;
+    border-bottom: 1px solid #d6b77c;
+    padding-bottom: 8px;
+
+    transition: color 0.3s, transform 0.3s;
+}
+
+.hero-link:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.scroll-arrow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+
+    color: #d6b77c;
+    font-size: 35px;
+
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 12px);
+    }
+}
+
+.content-section {
+    min-height: 80vh;
+    padding: 100px 10%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.section-label {
+    color: #d6b77c;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.content-section h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: normal;
+
+    margin: 25px 0 30px;
+}
+
+.content-section p,
+.page-content p,
+.map-section p {
+    color: #d0dfd9;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.content-section a {
+    display: inline-block;
+    color: #d6b77c;
+    margin-top: 30px;
+}
+
+.content-section a:hover {
+    color: white;
+}
+
+.gemeinschaft {
+    background-color: #173f35;
+}
+
+.karten,
+.info-grid {
+    display: grid;
+    margin-top: 40px;
+}
+
+.karten {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.karte,
+.info-card {
+    border: 1px solid rgba(214, 183, 124, 0.4);
+
+    overflow-wrap: anywhere;
+
+    transition: transform 0.4s,
+                background-color 0.4s,
+                border-color 0.4s;
+}
+
+.karte {
+    padding: 40px;
+}
+
+.karten .karte {
+    display: block;
+    color: white;
+    margin: 0;
+    cursor: pointer;
+}
+
+.karte h3,
+.info-card h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+.karte h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.karte:hover,
+.info-card:hover {
+    transform: translateY(-8px);
+    background-color: #205849;
+    border-color: #d6b77c;
+}
+
+.karten-pfeil {
+    display: inline-block;
+    color: #d6b77c;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.reveal {
+    transition: opacity 1s ease,
+                transform 1s ease;
+}
+
+.js-animation .reveal {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+.js-animation .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-hero {
+    padding: 100px 10%;
+
+    background: linear-gradient(130deg, #205849, #102e27);
+
+    border-bottom: 1px solid rgba(214, 183, 124, 0.3);
+
+    animation: pageFade 0.9s ease;
+}
+
+.page-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 6vw, 85px);
+    font-weight: normal;
+
+    margin: 25px 0 20px;
+}
+
+.page-hero p {
+    color: #d0dfd9;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.page-content {
+    max-width: 1400px;
+    min-height: 50vh;
+
+    margin: 0 auto;
+    padding: 80px 10%;
+}
+
+.page-content h2,
+.map-section h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: normal;
+
+    margin: 20px 0 25px;
+}
+
+.page-content p {
+    margin-bottom: 20px;
+}
+
+.geschichte-block {
+    position: relative;
+
+    border-left: 1px solid #d6b77c;
+    padding: 10px 0 50px 35px;
+}
+
+.geschichte-block::before {
+    content: "";
+
+    position: absolute;
+    top: 12px;
+    left: -6px;
+
+    width: 11px;
+    height: 11px;
+
+    background-color: #d6b77c;
+    border-radius: 50%;
+}
+
+.info-card {
+    padding: 35px;
+    background-color: #173f35;
+}
+
+.info-card h3 {
+    font-size: 30px;
+    margin: 15px 0 20px;
+}
+
+.info-card address {
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #d0dfd9;
+}
+
+.page-button {
+    display: inline-block;
+
+    padding: 14px 22px;
+    margin-top: 20px;
+
+    color: #d6b77c;
+    border: 1px solid #d6b77c;
+
+    transition: color 0.3s,
+                background-color 0.3s;
+}
+
+.page-button:hover {
+    color: white;
+    background-color: #205849;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.map-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 10% 100px;
+}
+
+.map-section p {
+    margin-bottom: 30px;
+}
+
+#map {
+    position: relative;
+
+    width: 100%;
+    height: 500px;
+
+    background-color: #242735;
+
+    border: 1px solid rgba(214, 183, 124, 0.2);
+    border-radius: 15px;
+
+    overflow: hidden;
+    z-index: 1;
+}
+
+.moschee-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #303030;
+
+    border: 1px solid rgba(214, 183, 124, 0.5);
+    border-radius: 50%;
+
+    font-size: 24px;
+
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.moschee-name {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+
+    text-shadow: 1px 2px 4px black;
+}
+
+.moschee-name::before {
+    display: none;
+}
+
+#map .leaflet-popup-content-wrapper,
+#map .leaflet-popup-tip {
+    background-color: #173f35;
+    color: white;
+}
+
+#map .leaflet-popup-content {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#map .leaflet-popup-content a {
+    color: #d6b77c;
+}
+
+#map .leaflet-popup-close-button {
+    color: white;
+}
+
+#map .leaflet-control-zoom a {
+    background-color: #303030;
+    color: white;
+    border-color: #505050;
+}
+
+#map .leaflet-control-zoom a:hover {
+    background-color: #505050;
+    color: #d6b77c;
+}
+
+#map .leaflet-control-attribution {
+    background-color: rgba(30, 30, 30, 0.85);
+    color: #d0dfd9;
+}
+
+#map .leaflet-control-attribution a {
+    color: #d0dfd9;
+}
+
+footer {
+    padding: 40px;
+
+    text-align: center;
+    color: #d6b77c;
+    background-color: #102e27;
+    line-height: 1.8;
+
+    border-top: 1px solid rgba(214, 183, 124, 0.3);
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .hero {
+        justify-content: center;
+        min-height: 90vh;
+    }
+
+    .mond {
+        width: 55%;
+        height: 40%;
+        top: 0;
+        right: 0;
+    }
+
+    .hero-text {
+        width: 100%;
+        padding: 30px;
+        margin-top: 180px;
+        margin-bottom: 80px;
+    }
+
+    .karten,
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section {
+        padding: 70px 7%;
+    }
+
+    .page-hero {
+        padding: 60px 7%;
+    }
+
+    .page-content {
+        padding: 50px 7%;
+    }
+
+    .karte,
+    .info-card {
+        padding: 25px;
+    }
+
+    .geschichte-block {
+        padding-left: 25px;
+    }
+
+    .map-section {
+        padding: 40px 7% 60px;
+    }
+
+    #map {
+        height: 350px;
+    }
+
+    footer {
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-arrow,
+    .page-hero {
+        animation: none;
+    }
+
+    .reveal,
+    .karte,
+    .info-card,
+    .hero-link,
+    .page-button {
+        transition: none;
+    }
+
+    .js-animation .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+#map .leaflet-tile-pane {
+    filter: invert(100%)
+            hue-rotate(180deg)
+            brightness(95%)
+            contrast(85%);
+}
+
+#map {
+    width: 100%;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #242735;
+    z-index: 1;
+}
+
+.moschee-marker {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.moschee-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background-color: #303030;
+    border: 1px solid #666;
+    border-radius: 50%;
+
+    font-size: 23px;
+}
+
+.moschee-beschriftung {
+    position: absolute;
+
+    top: 50px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: white;
+    font-size: 13px;
+    font-weight: normal;
+    white-space: nowrap;
+
+    text-shadow: 0 1px 5px black;
+}
+
+.maplibregl-ctrl-group {
+    background-color: #303030;
+    border-radius: 50%;
+}
+
+.maplibregl-ctrl-group button {
+    width: 40px;
+    height: 40px;
+}
+
+.maplibregl-ctrl-icon {
+    filter: invert(1);
+}
+
+.maplibregl-popup-content {
+    background-color: #173f35;
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.maplibregl-popup-content a {
+    color: #d6b77c;
+}
+
+.maplibregl-popup-close-button {
+    color: white;
+}
+
+@media (max-width: 768px) {
+    #map {
+        height: 350px;
+    }
+}
+
+
+.page-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 450px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-hero h1,
+.page-hero p,
+.page-hero .section-label {
+    position: relative;
+    z-index: 2;
+    max-width: 65%;
+}
+
+.seiten-mond {
+    position: absolute;
+
+    right: 5%;
+    top: 5%;
+
+    width: 30%;
+    height: 90%;
+
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+
+    .page-hero {
+        min-height: 450px;
+        padding-top: 220px;
+    }
+
+    .seiten-mond {
+        width: 45%;
+        height: 200px;
+
+        top: 10px;
+        right: 5%;
+    }
+
+    .page-hero h1,
+    .page-hero p,
+    .page-hero .section-label {
+        max-width: 100%;
+    }
+}
